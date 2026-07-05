@@ -1,0 +1,69 @@
+schema_version: 1
+
+project:
+  name: admin-template
+  description: Reference admin application scaffold
+  kind: monorepo
+
+template:
+  name: admin
+  version: "0.1.0"
+
+applications:
+  admin:
+    path: apps/admin
+    archetype: admin
+
+workspace:
+  package_manager: pnpm
+  package_manager_version: "11"
+  task_runner: turbo
+
+stack:
+  language: typescript
+  framework: nextjs
+  router: app-router
+  runtime: node
+  runtime_version: "24"
+  styling: tailwind
+  components: shadcn-ui
+  database:
+    engine: postgres
+    provider: supabase
+
+ui:
+  shared_package: packages/ui
+  theming: css-variables
+  dark_mode: true
+  rsc: true
+
+services:
+  supabase:
+    auth: true
+    storage: false
+    realtime: false
+    edge_functions: false
+
+tooling:
+  formatter: biome
+  linter: biome
+  unit_tests: vitest
+  end_to_end_tests: playwright
+
+libraries:
+  client_data: tanstack-query
+  forms: tanstack-form
+  tables: tanstack-table
+  charts: recharts
+
+commands:
+  setup: pnpm install
+  dev: pnpm dev
+  check: pnpm check
+  test: pnpm test
+  build: pnpm build
+
+structure:
+  applications: apps
+  shared_packages: packages
+  documentation: docs

@@ -1,0 +1,9 @@
+{
+  "name": "@workspace/config",
+  "private": true,
+  "version": "0.0.0",
+  "exports": {
+    "./typescript/base.json": "./typescript/base.json",
+    "./typescript/nextjs.json": "./typescript/nextjs.json"
+  }
+}
